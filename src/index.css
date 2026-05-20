@@ -1,0 +1,794 @@
+:root {
+  /* Colors */
+  --color-primary: #DFFF00; /* VAR Neon Yellow */
+  --color-primary-focus: #E6FF4D;
+  --color-danger-red: #FF2424; /* Straight Red */
+  --color-success-green: #00D64F; /* Pitch Green */
+  --color-ink: #111112; /* Deep Stadium Shadow */
+  --color-body: #111112;
+  --color-body-on-dark: #ffffff;
+  --color-body-muted: #a0a0a5;
+  --color-ink-muted-80: #2a2a2c;
+  --color-ink-muted-48: #6b6b70;
+  --color-hairline: #333336;
+  --color-canvas: #ffffff;
+  --color-surface-tile-1: #151516; /* Pitch canvas */
+  --color-surface-tile-2: #19191a;
+  --color-surface-black: #000000;
+  --color-on-primary: #000000;
+
+  /* Spacing */
+  --spacing-xxs: 4px;
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 17px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-xxl: 48px;
+  --spacing-section: 80px;
+
+  /* Typography Fonts */
+  --font-display: "SF Pro Display", system-ui, -apple-system, sans-serif;
+  --font-text: "SF Pro Text", system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-surface-tile-1);
+  color: var(--color-body-on-dark);
+  font-family: var(--font-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+/* Typography Classes */
+.hero-display {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1.07;
+  letter-spacing: -0.28px;
+}
+
+.display-lg {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+
+.display-md {
+  font-family: var(--font-text);
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.47;
+  letter-spacing: -0.374px;
+}
+
+.lead {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: 0.196px;
+}
+
+.lead-airy {
+  font-family: var(--font-text);
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.body-strong {
+  font-family: var(--font-text);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.374px;
+}
+
+.body-text {
+  font-family: var(--font-text);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.47;
+  letter-spacing: -0.374px;
+}
+
+.dense-link {
+  font-family: var(--font-text);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 2.41;
+  letter-spacing: 0;
+}
+
+.caption {
+  font-family: var(--font-text);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.43;
+  letter-spacing: -0.224px;
+}
+
+.exponent-tag {
+  font-family: var(--font-text);
+  font-size: 18px;
+  font-weight: 600;
+  vertical-align: super;
+}
+
+/* Brutalist UI Components */
+.text-action-link {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--color-primary);
+  font-family: var(--font-text);
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.47;
+  letter-spacing: -0.374px;
+  text-align: left;
+  transition: color 0.2s ease;
+}
+
+.text-action-link:hover, .text-action-link:focus {
+  color: var(--color-primary-focus);
+  outline: none;
+}
+
+.brutalist-input {
+  background-color: transparent;
+  color: var(--color-ink-muted-48);
+  border: none;
+  border-bottom: 1px solid var(--color-hairline);
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: 0.196px;
+  padding: 12px 0px;
+  width: 100%;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.brutalist-input:focus {
+  outline: none;
+  color: var(--color-body-on-dark);
+}
+
+.brutalist-input::placeholder {
+  color: var(--color-ink-muted-48);
+}
+
+/* ─── PITCH LAYOUT ─────────────────────────────── */
+
+.pitch-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px var(--spacing-lg);
+  background-color: var(--color-surface-tile-1);
+  z-index: 20;
+  border-bottom: 1px solid var(--color-ink-muted-80);
+}
+
+.pitch-formation-toggle {
+  background: none;
+  border: none;
+  color: var(--color-body-on-dark);
+  font-family: var(--font-text);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.374px;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.15s ease;
+}
+
+.pitch-formation-toggle:hover {
+  color: var(--color-primary);
+}
+
+.pitch-status {
+  font-family: var(--font-text);
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--color-body-on-dark);
+  letter-spacing: -0.374px;
+}
+
+/* ─── HOMER TAX BANNER ─────────────────────────── */
+
+.homer-tax-banner {
+  position: fixed;
+  top: 57px;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 10px var(--spacing-lg);
+  background-color: rgba(255, 36, 36, 0.08);
+  border-bottom: 1px solid rgba(255, 36, 36, 0.25);
+  z-index: 19;
+}
+
+.homer-tax-icon {
+  font-family: var(--font-text);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-danger-red);
+  flex-shrink: 0;
+}
+
+.homer-tax-title {
+  font-family: var(--font-text);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-danger-red);
+  display: block;
+  line-height: 1.2;
+}
+
+.homer-tax-detail {
+  font-family: var(--font-text);
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(255, 36, 36, 0.7);
+  display: block;
+  line-height: 1.4;
+}
+
+/* ─── PITCH CANVAS ──────────────────────────────── */
+
+.pitch-canvas {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding-top: 60px;
+  padding-bottom: var(--spacing-xl);
+  min-height: 100vh;
+  gap: var(--spacing-sm);
+}
+
+/* ─── PLAYER SLOTS ──────────────────────────────── */
+
+.pitch-slot-empty {
+  background: none;
+  border: none;
+  color: var(--color-ink-muted-48);
+  font-family: var(--font-text);
+  font-size: clamp(16px, 3.5vw, 34px);
+  font-weight: 400;
+  line-height: 1.47;
+  letter-spacing: -0.374px;
+  cursor: pointer;
+  padding: var(--spacing-xs) 0;
+  width: 100%;
+  text-align: center;
+  transition: color 0.15s ease;
+}
+
+.pitch-slot-empty:hover {
+  color: var(--color-body-muted);
+}
+
+.pitch-slot-drafted {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--spacing-xs) 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: font-weight 0.25s ease;
+}
+
+.pitch-player-name {
+  color: var(--color-body-on-dark);
+  font-family: var(--font-text);
+  font-size: clamp(14px, 3.5vw, 34px);
+  line-height: 1.3;
+  letter-spacing: -0.374px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  display: block;
+  transition: color 0.15s ease;
+}
+
+.pitch-slot-drafted:hover .pitch-player-name {
+  color: var(--color-primary);
+}
+
+.pitch-player-meta {
+  color: var(--color-body-muted);
+  font-family: var(--font-text);
+  font-size: clamp(10px, 1.4vw, 14px);
+  font-weight: 400;
+  letter-spacing: -0.224px;
+  white-space: nowrap;
+  display: block;
+}
+
+/* ─── TACTICAL INLINE MENU ──────────────────────── */
+
+.tactical-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: 10px var(--spacing-md);
+  background-color: var(--color-surface-tile-2);
+  border: 1px solid var(--color-ink-muted-80);
+  white-space: nowrap;
+}
+
+.tactical-menu button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font-family: var(--font-text);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1;
+  transition: opacity 0.15s ease;
+}
+
+.tactical-menu button:hover {
+  opacity: 0.75;
+}
+
+/* ─── DRAG & DROP ───────────────────────────────── */
+
+[draggable="true"] {
+  cursor: grab;
+}
+
+[draggable="true"]:active {
+  cursor: grabbing;
+}
+
+/* ─── BENCH SECTION ─────────────────────────────── */
+
+.bench-section {
+  padding: 0 var(--spacing-lg) var(--spacing-lg);
+  margin-top: var(--spacing-md);
+}
+
+.bench-label {
+  font-family: var(--font-text);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted-48);
+  margin-bottom: var(--spacing-sm);
+  padding-bottom: var(--spacing-sm);
+  border-top: 1px solid var(--color-ink-muted-80);
+  padding-top: var(--spacing-sm);
+}
+
+.bench-row {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.bench-name {
+  font-size: clamp(12px, 2.4vw, 20px) !important;
+}
+
+.bench-meta {
+  font-size: clamp(9px, 1.1vw, 12px) !important;
+}
+
+/* ─── BOTTOM NAV ────────────────────────────────── */
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  background: rgba(21, 21, 22, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--color-ink-muted-80);
+  z-index: 100;
+}
+
+.bottom-nav-tab {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-text);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: -0.374px;
+  color: var(--color-body-muted);
+  padding: 8px 12px;
+  transition: color 0.15s ease;
+}
+
+.bottom-nav-tab.active {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* ─── SCREEN BASE ───────────────────────────────── */
+
+.screen-base {
+  min-height: 100vh;
+  background-color: var(--color-surface-tile-1);
+}
+
+/* ─── LEAGUE HEADER ─────────────────────────────── */
+
+.league-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-xl);
+  padding: var(--spacing-lg);
+  background-color: var(--color-surface-tile-1);
+  border-bottom: 1px solid var(--color-ink-muted-80);
+  z-index: 20;
+}
+
+.league-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font-family: var(--font-text);
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1.47;
+  letter-spacing: -0.374px;
+  color: var(--color-ink-muted-48);
+  transition: color 0.15s ease, font-weight 0.1s ease;
+}
+
+.league-toggle.active {
+  color: var(--color-body-on-dark);
+  font-weight: 600;
+}
+
+/* ─── MATCHUP ROWS ──────────────────────────────── */
+
+.matchup-row {
+  padding: var(--spacing-xl) var(--spacing-lg);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.matchup-row:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.matchup-row.expanded {
+  background: var(--color-surface-tile-2);
+}
+
+.matchup-score-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-lg);
+}
+
+.matchup-manager {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--color-body-muted);
+  letter-spacing: -0.374px;
+  flex: 1;
+}
+
+.matchup-manager:last-child {
+  text-align: right;
+}
+
+.matchup-score-block {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.matchup-score {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 600;
+  color: var(--color-body-on-dark);
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+.matchup-divider {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--color-ink-muted-48);
+}
+
+/* ─── LIVE DOT ──────────────────────────────────── */
+
+.live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-success-green);
+  flex-shrink: 0;
+  animation: pulse-live 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse-live {
+  0%, 100% { opacity: 1;   transform: scale(1);   }
+  50%       { opacity: 0.35; transform: scale(0.65); }
+}
+
+/* ─── TALE OF THE TAPE ──────────────────────────── */
+
+.tale-of-tape {
+  margin-top: var(--spacing-lg);
+  padding-left: var(--spacing-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding-bottom: var(--spacing-sm);
+}
+
+.tape-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tape-label {
+  font-family: var(--font-text);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted-48);
+}
+
+.tape-player {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--color-body-muted);
+  letter-spacing: -0.374px;
+  display: inline;
+}
+
+.tape-vs {
+  font-family: var(--font-text);
+  font-size: 13px;
+  color: var(--color-ink-muted-48);
+  font-weight: 400;
+  display: block;
+  padding: 2px 0;
+  font-style: italic;
+}
+
+.tape-winner {
+  color: var(--color-primary) !important;
+  font-weight: 600;
+}
+
+.tape-bonus {
+  font-family: var(--font-text);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-left: 4px;
+}
+
+.tape-antihero {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--color-body-muted);
+  letter-spacing: -0.374px;
+}
+
+.tape-antihero-hot {
+  color: var(--color-danger-red) !important;
+  font-weight: 600;
+}
+
+.tape-antihero-stat {
+  font-family: var(--font-text);
+  font-size: 15px;
+  font-weight: 300;
+  color: inherit;
+}
+
+/* ─── OVERALL TABLE ─────────────────────────────── */
+
+.table-header-row {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-family: var(--font-text);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted-48);
+}
+
+.table-row {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-md) var(--spacing-lg);
+  font-family: var(--font-text);
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--color-body-muted);
+  letter-spacing: -0.374px;
+  transition: background 0.12s ease;
+}
+
+.table-row:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.table-row.rank-1 {
+  font-weight: 600;
+  color: var(--color-body-on-dark);
+}
+
+.table-col-pos {
+  width: 36px;
+  flex-shrink: 0;
+}
+
+.table-col-manager {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.table-manager-name {
+  font-weight: inherit;
+  color: inherit;
+  display: block;
+}
+
+.table-squad-name {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-ink-muted-48);
+  display: block;
+}
+
+.table-col-record {
+  width: 64px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.table-col-pts {
+  width: 48px;
+  text-align: right;
+  flex-shrink: 0;
+  font-weight: 600;
+  color: var(--color-body-on-dark);
+}
+
+
+
+/* ─── LEAGUE HEADER UPDATES ─────────────────────── */
+
+/* Override league-toggle to be smaller & mobile-safe */
+.league-header {
+  padding: 12px var(--spacing-lg);
+  gap: var(--spacing-lg);
+  flex-wrap: wrap;
+}
+
+.league-toggle {
+  font-size: clamp(18px, 4vw, 28px);
+  line-height: 1.3;
+}
+
+/* ─── MATCHUP MANAGER BUTTON ─────────────────────── */
+
+.matchup-manager-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px 0;
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--color-body-muted);
+  letter-spacing: -0.374px;
+  flex: 1;
+  transition: color 0.15s ease;
+}
+
+.matchup-manager-btn:hover {
+  color: var(--color-primary);
+}
+
+.matchup-manager-right {
+  text-align: right;
+}
+
+/* ─── TAPE INLINE VS ─────────────────────────────── */
+
+.tape-vs-inline {
+  font-family: var(--font-text);
+  font-size: 13px;
+  color: var(--color-ink-muted-48);
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* ─── TALE OF TAPE CENTERED ──────────────────────── */
+
+.tale-of-tape {
+  padding-left: 0;
+  max-width: 480px;
+  margin: var(--spacing-lg) auto 0;
+  align-items: flex-start;
+}
+
+/* ─── PITCH SAVE BUTTON ──────────────────────────── */
+
+.pitch-save-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-text);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: -0.374px;
+  padding: 0;
+  transition: color 0.15s ease;
+  white-space: nowrap;
+}
